@@ -1,0 +1,33 @@
+=======================================================
+ONLINE SHOPPING WEBSITE DATA ANALYSIS
+=======================================================
+
+1. STRUCTURED DATA (CSV)
+Gold: 3 customers, Average Age: 27.0
+Silver: 2 customers, Average Age: 26.5
+Bronze: 1 customers, Average Age: 35.0
+
+2. SEMI-STRUCTURED DATA (JSON)
+Total Transactions: 4
+Successful Transactions: 3
+Total Revenue: Rs. 10295
+Transactions with Coupon: ['T5003']
+Payment Modes: {'UPI': 2, 'Credit Card': 1, 'Net Banking': 1}
+
+3. UNSTRUCTURED DATA (TXT)
+Total Reviews: 5
+Positive Reviews: 4
+Negative Reviews: 1
+
+4. STORAGE REQUIREMENTS
+customers.csv : 157 bytes
+reviews.txt : 180 bytes
+transactions.json : 561 bytes
+
+5. FINAL CLASSIFICATION
+CSV  : Structured Data
+JSON : Semi-Structured Data
+TXT  : Unstructured Data
+
+Analysis Completed Successfully!
+=======================================================

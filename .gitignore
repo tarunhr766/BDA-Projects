@@ -1,0 +1,18 @@
+# Java compiled files
+*.class
+
+# Temporary files
+*.tmp
+*.bak
+*~
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Temporary Pig logs
+pig_*.log
