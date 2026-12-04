@@ -1,0 +1,35 @@
+[
+  {
+    "transaction_id": "T5001",
+    "amount": 3798,
+    "payment": {
+      "status": "success",
+      "mode": "UPI"
+    }
+  },
+  {
+    "transaction_id": "T5002",
+    "amount": 3998,
+    "payment": {
+      "status": "success",
+      "mode": "Credit Card"
+    }
+  },
+  {
+    "transaction_id": "T5003",
+    "amount": 2499,
+    "payment": {
+      "status": "success",
+      "mode": "UPI"
+    },
+    "coupon": "SAVE10"
+  },
+  {
+    "transaction_id": "T5004",
+    "amount": 1999,
+    "payment": {
+      "status": "failed",
+      "mode": "Net Banking"
+    }
+  }
+]

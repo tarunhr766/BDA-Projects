@@ -1,0 +1,155 @@
+  453  hdfs dfs -ls /input/clickstream
+  459  hdfs dfs -rm -r -f /output/clickstream_clean
+  461  hdfs dfs -ls /output/clickstream_clean
+  462  hdfs dfs -cat /output/clickstream_clean/part-*
+  463  hdfs dfs -cat /output/clickstream_clean/part-* | wc -l
+  464  hdfs dfs -cat /output/clickstream_clean/part-*
+  490  hdfs dfs -mkdir -p /input/clickstream
+  491  hdfs dfs -put -f ~/access.log /input/clickstream/
+  492  hdfs dfs -ls /input/clickstream
+  493  hdfs dfs -cat /input/clickstream/access.log
+  647  hdfs dfs -mkdir -p /input/clickstream
+  648  hdfs dfs -put -f ~/access.log /input/clickstream/
+  649  hdfs dfs -ls /input/clickstream
+  712  hdfs dfs -ls /output/clickstream_clean
+  753  hdfs dfs -rm -r -f /output/clickstream_clean
+  760  hdfs dfs -ls /output/clickstream_clean
+  761  hdfs dfs -cat /output/clickstream_clean/part-m-00000
+  810  hdfs dfs -mkdir -p /input/clickstream
+  811  hdfs dfs -put -f ~/access.log /input/clickstream/
+  812  hdfs dfs -ls /input/clickstream
+ 1033  hdfs dfs -mkdir -p /university/assignments/{CSE,ECE,ISE,Mechanical,Civil}
+ 1034  hdfs dfs -mkdir -p /university/archive
+ 1035  hdfs dfs -put ~/assignments/cse/* /university/assignments/CSE/
+ 1036  hdfs dfs -put ~/assignments/ece/* /university/assignments/ECE/
+ 1037  hdfs dfs -put ~/assignments/ise/* /university/assignments/ISE/
+ 1038  hdfs dfs -put ~/assignments/mech/* /university/assignments/Mechanical/
+ 1039  hdfs dfs -put ~/assignments/civil/* /university/assignments/Civil/
+ 1040  hdfs dfs -ls -R /university/assignments
+ 1041  hdfs dfs -cat /university/assignments/CSE/os_assignment2.txt
+ 1042  hdfs dfs -du -h /university/assignments
+ 1043  hdfs dfs -mv /university/assignments/CSE/os_assignment2.txt /university/archive/
+ 1044  hdfs dfs -mv /university/assignments/ECE/vlsi_assignment1.txt /university/assignments/ECE/vlsi_lab_assignment1.txt
+ 1045  hdfs dfs -ls /university/archive
+ 1046  hdfs dfs -ls /university/assignments/ECE
+ 1047  hdfs dfs -get /university/archive/os_assignment2.txt ~/os_assignment2.txt
+ 1049  hdfs dfs -rm /university/assignments/Civil/civil_assignment.txt
+ 1050  hdfs dfs -rm -r /university/assignments/Mechanical
+ 1051  hdfs dfs -ls -R /university
+ 1052  hdfs dfsadmin -safemode leave
+ 1053  hdfs dfs -mkdir -p /university/assignments/{CSE,ECE,ISE,Mechanical,Civil}
+ 1054  hdfs dfs -mkdir -p /university/archive
+ 1055  hdfs dfs -put ~/assignments/cse/* /university/assignments/CSE/
+ 1056  hdfs dfs -put ~/assignments/ece/* /university/assignments/ECE/
+ 1057  hdfs dfs -put ~/assignments/ise/* /university/assignments/ISE/
+ 1058  hdfs dfs -put ~/assignments/mech/* /university/assignments/Mechanical/
+ 1059  hdfs dfs -put ~/assignments/civil/* /university/assignments/Civil/
+ 1060  hdfs dfs -ls -R /university
+ 1061  hdfs dfs -cat /university/assignments/CSE/os_assignment2.txt
+ 1062  hdfs dfs -du -h /university/assignments
+ 1063  hdfs dfs -mv /university/assignments/CSE/os_assignment2.txt /university/archive/
+ 1064  hdfs dfs -mv /university/assignments/ECE/vlsi_assignment1.txt /university/assignments/ECE/vlsi_lab_assignment1.txt
+ 1065  hdfs dfs -ls /university/archive
+ 1066  hdfs dfs -ls /university/assignments/ECE
+ 1067  hdfs dfs -get /university/archive/os_assignment2.txt ~/os_assignment2.txt
+ 1069  hdfs dfs -rm /university/assignments/Civil/civil_assignment.txt
+ 1070  hdfs dfs -rm -r /university/assignments/Mechanical
+ 1071  hdfs dfs -ls -R /university
+ 1074  hdfs dfsadmin -safemode leave
+ 1081  hdfs dfs -mkdir -p /university/assignments/{CSE,ECE,ISE,Mechanical,Civil}
+ 1082  hdfs dfs -mkdir -p /university/archive
+ 1083  hdfs dfs -put ~/assignments/cse/* /university/assignments/CSE/
+ 1084  hdfs dfs -put ~/assignments/ece/* /university/assignments/ECE/
+ 1085  hdfs dfs -put ~/assignments/ise/* /university/assignments/ISE/
+ 1086  hdfs dfs -put ~/assignments/mech/* /university/assignments/Mechanical/
+ 1087  hdfs dfs -put ~/assignments/civil/* /university/assignments/Civil/
+ 1088  hdfs dfs -ls -R /university
+ 1089  hdfs dfs -cat /university/assignments/CSE/os_assignment2.txt
+ 1090  hdfs dfs -du -h /university/assignments
+ 1091  hdfs dfs -mv /university/assignments/CSE/os_assignment2.txt /university/archive/
+ 1092  hdfs dfs -ls /university/archive
+ 1093  hdfs dfs -mv /university/assignments/ECE/vlsi_assignment1.txt /university/assignments/ECE/vlsi_lab_assignment1.txt
+ 1094  hdfs dfs -ls /university/assignments/ECE
+ 1095  hdfs dfs -get /university/archive/os_assignment2.txt ~/os_assignment2.txt
+ 1097  hdfs dfs -rm /university/assignments/Civil/civil_assignment.txt
+ 1098  hdfs dfs -rm -r /university/assignments/Mechanical
+ 1099  hdfs dfs -ls -R /university
+ 1100  hdfs dfs -rm /university/assignments/CSE/os_assignment2.txt
+ 1101  hdfs dfs -mv /university/archive/os_assignment2.txt /university/archive/os_assignment2_backup.txt
+ 1102  hdfs dfs -rm -r -f /university
+ 1103  hdfs dfs -mkdir -p /university/assignments/{CSE,ECE,ISE,Mechanical,Civil}
+ 1104  hdfs dfs -mkdir -p /university/archive
+ 1105  hdfs dfs -put ~/assignments/cse/* /university/assignments/CSE/
+ 1106  hdfs dfs -put ~/assignments/ece/* /university/assignments/ECE/
+ 1107  hdfs dfs -put ~/assignments/ise/* /university/assignments/ISE/
+ 1108  hdfs dfs -put ~/assignments/mech/* /university/assignments/Mechanical/
+ 1109  hdfs dfs -put ~/assignments/civil/* /university/assignments/Civil/
+ 1110  hdfs dfs -ls -R /university
+ 1111  hdfs dfs -cat /university/assignments/CSE/os_assignment2.txt
+ 1112  hdfs dfs -du -h /university/assignments
+ 1113  hdfs dfs -mv /university/assignments/CSE/os_assignment2.txt /university/archive/
+ 1114  hdfs dfs -mv /university/assignments/ECE/vlsi_assignment1.txt /university/assignments/ECE/vlsi_lab_assignment1.txt
+ 1116  hdfs dfs -get /university/archive/os_assignment2.txt ~/os_assignment2.txt
+ 1118  hdfs dfs -rm /university/assignments/Civil/civil_assignment.txt
+ 1119  hdfs dfs -rm -r /university/assignments/Mechanical
+ 1120  hdfs dfs -ls -R /university
+ 1123  hdfs dfsadmin -safemode leave
+ 1124  hdfs dfs -rm -r -f /university
+ 1131  hdfs dfs -mkdir -p /university/assignments/{CSE,ECE,ISE,Mechanical,Civil}
+ 1132  hdfs dfs -mkdir -p /university/archive
+ 1134  hdfs dfs -put ~/assignments/ece/* /university/assignments/ECE/
+ 1135  hdfs dfs -put ~/assignments/ise/* /university/assignments/ISE/
+ 1136  hdfs dfs -put ~/assignments/mech/* /university/assignments/Mechanical/
+ 1137  hdfs dfs -put ~/assignments/civil/* /university/assignments/Civil/
+ 1138  hdfs dfs -ls -R /university
+ 1139  hdfs dfs -cat /university/assignments/CSE/os_assignment2.txt
+ 1140  hdfs dfs -du -h /university/assignments
+ 1141  hdfs dfs -mv /university/assignments/CSE/os_assignment2.txt /university/archive/
+ 1142  hdfs dfs -ls /university/archive
+ 1143  hdfs dfs -mv /university/assignments/ECE/vlsi_assignment1.txt /university/assignments/ECE/vlsi_lab_assignment1.txt
+ 1144  hdfs dfs -ls /university/assignments/ECE
+ 1146  hdfs dfs -get /university/archive/os_assignment2.txt ~/os_assignment2.txt
+ 1148  hdfs dfs -rm /university/assignments/Civil/civil_assignment.txt
+ 1149  hdfs dfs -rm -r /university/assignments/Mechanical
+ 1150  hdfs dfs -ls -R /university
+ 1153  hdfs dfsadmin -safemode leave
+ 1225  hdfs dfs -mkdir -p /hashtag/input
+ 1226  hdfs dfs -put -f posts.txt /hashtag/input/
+ 1227  hdfs dfs -ls /hashtag/input
+ 1228  hdfs dfs -rm -r -f /hashtag/output
+ 1230  hdfs dfs -cat /hashtag/output/part-r-00000
+ 1233  hdfs dfsadmin -safemode leave
+ 1306  hdfs dfs -mkdir -p /hashtag/input
+ 1307  hdfs dfs -put -f posts.txt /hashtag/input/
+ 1308  hdfs dfs -ls /hashtag/input
+ 1309  hdfs dfs -rm -r -f /hashtag/output
+ 1311  hdfs dfs -cat /hashtag/output/part-r-00000
+ 1314  hdfs dfsadmin -safemode leave
+ 1390  hdfs dfs -mkdir -p /telecom/cdr/2026/10
+ 1391  hdfs dfs -mkdir -p /telecom/output
+ 1392  hdfs dfs -put -f cdr_20261001.log /telecom/cdr/2026/10/
+ 1393  hdfs dfs -ls /telecom/cdr/2026/10
+ 1394  hdfs dfs -cat /telecom/cdr/2026/10/cdr_20261001.log
+ 1395  hdfs dfs -rm -r -f /telecom/output/dropped_calls
+ 1397  hdfs dfs -cat /telecom/output/dropped_calls/part-r-*
+ 1398  hdfs dfs -du -h /telecom/cdr/2026/10
+ 1399  hdfs dfs -ls -R /telecom
+ 1409  hdfs dfs -ls -R /university
+ 1414  hdfs dfs -ls -R /university
+hdfs dfs -mkdir -p /university/assignments/{CSE,ECE,ISE,Mechanical,Civil}
+hdfs dfs -mkdir -p /university/archive
+hdfs dfs -put -f input/cse/* /university/assignments/CSE/
+hdfs dfs -put -f input/ece/* /university/assignments/ECE/
+hdfs dfs -put -f input/ise/* /university/assignments/ISE/
+hdfs dfs -put -f input/mech/* /university/assignments/Mechanical/
+hdfs dfs -put -f input/civil/* /university/assignments/Civil/
+hdfs dfs -ls -R /university
+hdfs dfs -cat /university/assignments/CSE/os_assignment2.txt
+hdfs dfs -du -h /university/assignments
+hdfs dfs -mv /university/assignments/CSE/os_assignment2.txt /university/archive/
+hdfs dfs -mv /university/assignments/ECE/vlsi_assignment1.txt /university/assignments/ECE/vlsi_lab_assignment1.txt
+hdfs dfs -get /university/archive/os_assignment2.txt .
+hdfs dfs -rm /university/assignments/Civil/civil_assignment.txt
+hdfs dfs -rm -r /university/assignments/Mechanical
+ 1420  hdfs dfs -ls -R /university > output/hdfs_final_listing.txt
+ 1421  history | grep 'hdfs dfs' > output/execution_history.txt
