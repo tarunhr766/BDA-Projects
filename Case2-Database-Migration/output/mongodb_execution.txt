@@ -16,11 +16,11 @@ For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
 ------
 
 test> switched to db student_migration
-student_migration> 
+student_migration>
 student_migration> true
-student_migration> 
+student_migration>
 student_migration> id_1
-student_migration> 
+student_migration>
 student_migration> | | | | | | | {
   acknowledged: true,
   insertedIds: {
@@ -32,7 +32,7 @@ student_migration> | | | | | | | {
     '5': ObjectId('6b128370d8e022e0fe5b9823')
   }
 }
-student_migration> 
+student_migration>
 student_migration> ALL STUDENTS
 
 student_migration> {
@@ -84,7 +84,7 @@ student_migration> {
   age: 22
 }
 
-student_migration> 
+student_migration>
 student_migration> CSE STUDENTS
 
 student_migration> {
@@ -112,7 +112,7 @@ student_migration> {
   age: 20
 }
 
-student_migration> 
+student_migration>
 student_migration> STUDENTS SORTED BY AGE
 
 student_migration> {
@@ -164,7 +164,7 @@ student_migration> {
   age: 20
 }
 
-student_migration> 
+student_migration>
 student_migration> UPDATE STUDENT
 
 student_migration> {
@@ -174,7 +174,7 @@ student_migration> {
   modifiedCount: 1,
   upsertedCount: 0
 }
-student_migration> 
+student_migration>
 student_migration> VERIFY UPDATE
 
 student_migration> {
@@ -186,13 +186,13 @@ student_migration> {
   age: 21
 }
 
-student_migration> 
+student_migration>
 student_migration> DELETE STUDENT
 
 student_migration> { acknowledged: true, deletedCount: 1 }
-student_migration> 
+student_migration>
 student_migration> FINAL STUDENT COUNT
 
 student_migration> 5
 
-student_migration> 
+student_migration>
