@@ -1,0 +1,198 @@
+Current Mongosh Log ID:	6b12836fd8e022e0fe5b981d
+Connecting to:		mongodb://127.0.0.1:27017/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.14.3
+Using MongoDB:		9.0.8
+Using Mongosh:		2.14.3
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
+
+------
+   The server generated these startup warnings when booting
+   2026-12-04T09:07:36.584+00:00: Using the XFS filesystem is strongly recommended with the WiredTiger storage engine. See http://dochub.mongodb.org/core/prodnotes-filesystem
+   2026-12-04T09:07:36.931+00:00: Access control is not enabled for the database. Read and write access to data and configuration is unrestricted
+   2026-12-04T09:07:36.931+00:00: For customers running the current memory allocator, we suggest changing the contents of the following sysfsFile
+   2026-12-04T09:07:36.931+00:00: For customers running the current memory allocator, we suggest changing the contents of the following sysfsFile
+   2026-12-04T09:07:36.931+00:00: We suggest setting the contents of sysfsFile to 0.
+   2026-12-04T09:07:36.931+00:00: We suggest setting swappiness to 0 or 1, as swapping can cause performance problems.
+------
+
+test> switched to db student_migration
+student_migration> 
+student_migration> true
+student_migration> 
+student_migration> id_1
+student_migration> 
+student_migration> | | | | | | | {
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6b128370d8e022e0fe5b981e'),
+    '1': ObjectId('6b128370d8e022e0fe5b981f'),
+    '2': ObjectId('6b128370d8e022e0fe5b9820'),
+    '3': ObjectId('6b128370d8e022e0fe5b9821'),
+    '4': ObjectId('6b128370d8e022e0fe5b9822'),
+    '5': ObjectId('6b128370d8e022e0fe5b9823')
+  }
+}
+student_migration> 
+student_migration> ALL STUDENTS
+
+student_migration> {
+  _id: ObjectId('6b128370d8e022e0fe5b981e'),
+  id: 1,
+  name: 'Tarun',
+  department: 'CSE',
+  semester: 7,
+  age: 21
+}
+{
+  _id: ObjectId('6b128370d8e022e0fe5b981f'),
+  id: 2,
+  name: 'Rahul',
+  department: 'ISE',
+  semester: 7,
+  age: 21
+}
+{
+  _id: ObjectId('6b128370d8e022e0fe5b9820'),
+  id: 3,
+  name: 'Pramod',
+  department: 'CSE',
+  semester: 7,
+  age: 22
+}
+{
+  _id: ObjectId('6b128370d8e022e0fe5b9821'),
+  id: 4,
+  name: 'Kiran',
+  department: 'ECE',
+  semester: 6,
+  age: 20
+}
+{
+  _id: ObjectId('6b128370d8e022e0fe5b9822'),
+  id: 5,
+  name: 'Arun',
+  department: 'CSE',
+  semester: 5,
+  age: 20
+}
+{
+  _id: ObjectId('6b128370d8e022e0fe5b9823'),
+  id: 6,
+  name: 'Suresh',
+  department: 'ME',
+  semester: 7,
+  age: 22
+}
+
+student_migration> 
+student_migration> CSE STUDENTS
+
+student_migration> {
+  _id: ObjectId('6b128370d8e022e0fe5b981e'),
+  id: 1,
+  name: 'Tarun',
+  department: 'CSE',
+  semester: 7,
+  age: 21
+}
+{
+  _id: ObjectId('6b128370d8e022e0fe5b9820'),
+  id: 3,
+  name: 'Pramod',
+  department: 'CSE',
+  semester: 7,
+  age: 22
+}
+{
+  _id: ObjectId('6b128370d8e022e0fe5b9822'),
+  id: 5,
+  name: 'Arun',
+  department: 'CSE',
+  semester: 5,
+  age: 20
+}
+
+student_migration> 
+student_migration> STUDENTS SORTED BY AGE
+
+student_migration> {
+  _id: ObjectId('6b128370d8e022e0fe5b9820'),
+  id: 3,
+  name: 'Pramod',
+  department: 'CSE',
+  semester: 7,
+  age: 22
+}
+{
+  _id: ObjectId('6b128370d8e022e0fe5b9823'),
+  id: 6,
+  name: 'Suresh',
+  department: 'ME',
+  semester: 7,
+  age: 22
+}
+{
+  _id: ObjectId('6b128370d8e022e0fe5b981e'),
+  id: 1,
+  name: 'Tarun',
+  department: 'CSE',
+  semester: 7,
+  age: 21
+}
+{
+  _id: ObjectId('6b128370d8e022e0fe5b981f'),
+  id: 2,
+  name: 'Rahul',
+  department: 'ISE',
+  semester: 7,
+  age: 21
+}
+{
+  _id: ObjectId('6b128370d8e022e0fe5b9821'),
+  id: 4,
+  name: 'Kiran',
+  department: 'ECE',
+  semester: 6,
+  age: 20
+}
+{
+  _id: ObjectId('6b128370d8e022e0fe5b9822'),
+  id: 5,
+  name: 'Arun',
+  department: 'CSE',
+  semester: 5,
+  age: 20
+}
+
+student_migration> 
+student_migration> UPDATE STUDENT
+
+student_migration> {
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+student_migration> 
+student_migration> VERIFY UPDATE
+
+student_migration> {
+  _id: ObjectId('6b128370d8e022e0fe5b981e'),
+  id: 1,
+  name: 'Tarun',
+  department: 'CSE',
+  semester: 8,
+  age: 21
+}
+
+student_migration> 
+student_migration> DELETE STUDENT
+
+student_migration> { acknowledged: true, deletedCount: 1 }
+student_migration> 
+student_migration> FINAL STUDENT COUNT
+
+student_migration> 5
+
+student_migration> 
