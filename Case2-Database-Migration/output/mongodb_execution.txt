@@ -1,198 +1,209 @@
-Current Mongosh Log ID:	6b12836fd8e022e0fe5b981d
-Connecting to:		mongodb://127.0.0.1:27017/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.14.3
-Using MongoDB:		9.0.8
-Using Mongosh:		2.14.3
-
-For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
-
-------
-   The server generated these startup warnings when booting
-   2026-12-04T09:07:36.584+00:00: Using the XFS filesystem is strongly recommended with the WiredTiger storage engine. See http://dochub.mongodb.org/core/prodnotes-filesystem
-   2026-12-04T09:07:36.931+00:00: Access control is not enabled for the database. Read and write access to data and configuration is unrestricted
-   2026-12-04T09:07:36.931+00:00: For customers running the current memory allocator, we suggest changing the contents of the following sysfsFile
-   2026-12-04T09:07:36.931+00:00: For customers running the current memory allocator, we suggest changing the contents of the following sysfsFile
-   2026-12-04T09:07:36.931+00:00: We suggest setting the contents of sysfsFile to 0.
-   2026-12-04T09:07:36.931+00:00: We suggest setting swappiness to 0 or 1, as swapping can cause performance problems.
-------
-
-test> switched to db student_migration
-student_migration>
-student_migration> true
-student_migration>
-student_migration> id_1
-student_migration>
-student_migration> | | | | | | | {
-  acknowledged: true,
-  insertedIds: {
-    '0': ObjectId('6b128370d8e022e0fe5b981e'),
-    '1': ObjectId('6b128370d8e022e0fe5b981f'),
-    '2': ObjectId('6b128370d8e022e0fe5b9820'),
-    '3': ObjectId('6b128370d8e022e0fe5b9821'),
-    '4': ObjectId('6b128370d8e022e0fe5b9822'),
-    '5': ObjectId('6b128370d8e022e0fe5b9823')
+ALL STUDENTS
+{
+  _id: ObjectId('6b12882a12fb3cd2b9d3496d'),
+  student_id: 'S101',
+  name: 'Ananya',
+  department: 'CSE',
+  semester: 6,
+  email: 'ananya@gmail.com',
+  cgpa: 9.2
+}
+{
+  _id: ObjectId('6b12882a12fb3cd2b9d3496e'),
+  student_id: 'S102',
+  name: 'Rahul',
+  department: 'ECE',
+  semester: 6,
+  email: 'rahul@gmail.com',
+  cgpa: 8.1
+}
+{
+  _id: ObjectId('6b12882a12fb3cd2b9d3496f'),
+  student_id: 'S103',
+  name: 'Meera',
+  department: 'ISE',
+  semester: 6,
+  email: 'meera@gmail.com',
+  cgpa: 8.8
+}
+{
+  _id: ObjectId('6b12882a12fb3cd2b9d34970'),
+  student_id: 'S104',
+  name: 'Arjun',
+  department: 'ME',
+  semester: 6,
+  email: 'arjun@gmail.com',
+  cgpa: 7.5
+}
+{
+  _id: ObjectId('6b12882a12fb3cd2b9d34971'),
+  student_id: 'S105',
+  name: 'Sneha',
+  department: 'CSE',
+  semester: 6,
+  email: 'sneha@gmail.com',
+  cgpa: 7.9
+}
+{
+  _id: ObjectId('6b12882a12fb3cd2b9d34972'),
+  student_id: 'S106',
+  name: 'Kiran',
+  department: 'ECE',
+  semester: 6,
+  email: 'kiran@gmail.com',
+  cgpa: 8.3
+}
+STUDENTS WITH CGPA >= 8.5
+{
+  name: 'Ananya',
+  cgpa: 9.2
+}
+{
+  name: 'Meera',
+  cgpa: 8.8
+}
+STUDENTS SORTED BY CGPA
+{
+  name: 'Ananya',
+  department: 'CSE',
+  cgpa: 9.2
+}
+{
+  name: 'Meera',
+  department: 'ISE',
+  cgpa: 8.8
+}
+{
+  name: 'Kiran',
+  department: 'ECE',
+  cgpa: 8.3
+}
+{
+  name: 'Rahul',
+  department: 'ECE',
+  cgpa: 8.1
+}
+{
+  name: 'Sneha',
+  department: 'CSE',
+  cgpa: 7.9
+}
+{
+  name: 'Arjun',
+  department: 'ME',
+  cgpa: 7.5
+}
+DEPARTMENT-WISE COUNT
+{
+  _id: 'CSE',
+  total_students: 2
+}
+{
+  _id: 'ECE',
+  total_students: 2
+}
+{
+  _id: 'ISE',
+  total_students: 1
+}
+{
+  _id: 'ME',
+  total_students: 1
+}
+TOTAL STUDENTS: 6
+INDEXES
+{
+  v: 2,
+  key: {
+    _id: 1
+  },
+  name: '_id_'
+} 0 [
+  {
+    v: 2,
+    key: {
+      _id: 1
+    },
+    name: '_id_'
+  },
+  {
+    v: 2,
+    key: {
+      student_id: 1
+    },
+    name: 'student_id_1',
+    unique: true
+  },
+  {
+    v: 2,
+    key: {
+      email: 1
+    },
+    name: 'email_1',
+    unique: true
   }
-}
-student_migration>
-student_migration> ALL STUDENTS
-
-student_migration> {
-  _id: ObjectId('6b128370d8e022e0fe5b981e'),
-  id: 1,
-  name: 'Tarun',
-  department: 'CSE',
-  semester: 7,
-  age: 21
-}
+]
 {
-  _id: ObjectId('6b128370d8e022e0fe5b981f'),
-  id: 2,
-  name: 'Rahul',
-  department: 'ISE',
-  semester: 7,
-  age: 21
-}
+  v: 2,
+  key: {
+    student_id: 1
+  },
+  name: 'student_id_1',
+  unique: true
+} 1 [
+  {
+    v: 2,
+    key: {
+      _id: 1
+    },
+    name: '_id_'
+  },
+  {
+    v: 2,
+    key: {
+      student_id: 1
+    },
+    name: 'student_id_1',
+    unique: true
+  },
+  {
+    v: 2,
+    key: {
+      email: 1
+    },
+    name: 'email_1',
+    unique: true
+  }
+]
 {
-  _id: ObjectId('6b128370d8e022e0fe5b9820'),
-  id: 3,
-  name: 'Pramod',
-  department: 'CSE',
-  semester: 7,
-  age: 22
-}
-{
-  _id: ObjectId('6b128370d8e022e0fe5b9821'),
-  id: 4,
-  name: 'Kiran',
-  department: 'ECE',
-  semester: 6,
-  age: 20
-}
-{
-  _id: ObjectId('6b128370d8e022e0fe5b9822'),
-  id: 5,
-  name: 'Arun',
-  department: 'CSE',
-  semester: 5,
-  age: 20
-}
-{
-  _id: ObjectId('6b128370d8e022e0fe5b9823'),
-  id: 6,
-  name: 'Suresh',
-  department: 'ME',
-  semester: 7,
-  age: 22
-}
-
-student_migration>
-student_migration> CSE STUDENTS
-
-student_migration> {
-  _id: ObjectId('6b128370d8e022e0fe5b981e'),
-  id: 1,
-  name: 'Tarun',
-  department: 'CSE',
-  semester: 7,
-  age: 21
-}
-{
-  _id: ObjectId('6b128370d8e022e0fe5b9820'),
-  id: 3,
-  name: 'Pramod',
-  department: 'CSE',
-  semester: 7,
-  age: 22
-}
-{
-  _id: ObjectId('6b128370d8e022e0fe5b9822'),
-  id: 5,
-  name: 'Arun',
-  department: 'CSE',
-  semester: 5,
-  age: 20
-}
-
-student_migration>
-student_migration> STUDENTS SORTED BY AGE
-
-student_migration> {
-  _id: ObjectId('6b128370d8e022e0fe5b9820'),
-  id: 3,
-  name: 'Pramod',
-  department: 'CSE',
-  semester: 7,
-  age: 22
-}
-{
-  _id: ObjectId('6b128370d8e022e0fe5b9823'),
-  id: 6,
-  name: 'Suresh',
-  department: 'ME',
-  semester: 7,
-  age: 22
-}
-{
-  _id: ObjectId('6b128370d8e022e0fe5b981e'),
-  id: 1,
-  name: 'Tarun',
-  department: 'CSE',
-  semester: 7,
-  age: 21
-}
-{
-  _id: ObjectId('6b128370d8e022e0fe5b981f'),
-  id: 2,
-  name: 'Rahul',
-  department: 'ISE',
-  semester: 7,
-  age: 21
-}
-{
-  _id: ObjectId('6b128370d8e022e0fe5b9821'),
-  id: 4,
-  name: 'Kiran',
-  department: 'ECE',
-  semester: 6,
-  age: 20
-}
-{
-  _id: ObjectId('6b128370d8e022e0fe5b9822'),
-  id: 5,
-  name: 'Arun',
-  department: 'CSE',
-  semester: 5,
-  age: 20
-}
-
-student_migration>
-student_migration> UPDATE STUDENT
-
-student_migration> {
-  acknowledged: true,
-  insertedId: null,
-  matchedCount: 1,
-  modifiedCount: 1,
-  upsertedCount: 0
-}
-student_migration>
-student_migration> VERIFY UPDATE
-
-student_migration> {
-  _id: ObjectId('6b128370d8e022e0fe5b981e'),
-  id: 1,
-  name: 'Tarun',
-  department: 'CSE',
-  semester: 8,
-  age: 21
-}
-
-student_migration>
-student_migration> DELETE STUDENT
-
-student_migration> { acknowledged: true, deletedCount: 1 }
-student_migration>
-student_migration> FINAL STUDENT COUNT
-
-student_migration> 5
-
-student_migration>
+  v: 2,
+  key: {
+    email: 1
+  },
+  name: 'email_1',
+  unique: true
+} 2 [
+  {
+    v: 2,
+    key: {
+      _id: 1
+    },
+    name: '_id_'
+  },
+  {
+    v: 2,
+    key: {
+      student_id: 1
+    },
+    name: 'student_id_1',
+    unique: true
+  },
+  {
+    v: 2,
+    key: {
+      email: 1
+    },
+    name: 'email_1',
+    unique: true
+  }
+]

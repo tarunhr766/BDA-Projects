@@ -1,33 +1,36 @@
-=======================================================
-ONLINE SHOPPING WEBSITE DATA ANALYSIS
-=======================================================
+====================================================
+CASE 1: SHOPPING DATA ANALYSIS (RECONSTRUCTED)
+====================================================
 
-1. STRUCTURED DATA (CSV)
-Gold: 3 customers, Average Age: 27.0
-Silver: 2 customers, Average Age: 26.5
-Bronze: 1 customers, Average Age: 35.0
+--- Customer Analysis ---
+Total customers         : 6
+Membership breakdown    : {'Gold': 2, 'Silver': 2, 'Standard': 2}
+Cities represented      : Ahmedabad, Bengaluru, Chennai, Hyderabad, Mumbai, Pune
 
-2. SEMI-STRUCTURED DATA (JSON)
-Total Transactions: 4
-Successful Transactions: 3
-Total Revenue: Rs. 10295
-Transactions with Coupon: ['T5003']
-Payment Modes: {'UPI': 2, 'Credit Card': 1, 'Net Banking': 1}
+--- Transaction Analysis ---
+Total transactions      : 4
+Successful transactions : 3
+Failed transactions     : 1
+Total revenue           : ₹10,295
 
-3. UNSTRUCTURED DATA (TXT)
-Total Reviews: 5
-Positive Reviews: 4
-Negative Reviews: 1
+--- Review Analysis ---
+Total reviews           : 5
+Positive reviews        : 4
+Negative reviews        : 1
 
-4. STORAGE REQUIREMENTS
-customers.csv : 157 bytes
-reviews.txt : 180 bytes
-transactions.json : 561 bytes
+--- Summary Table ---
+Analysis                  Result
+------------------------- ---------------
+Total customers           6
+Total transactions        4
+Successful transactions   3
+Total revenue             ₹10,295
+Total reviews             5
+Positive reviews          4
+Negative reviews          1
 
-5. FINAL CLASSIFICATION
-CSV  : Structured Data
-JSON : Semi-Structured Data
-TXT  : Unstructured Data
-
-Analysis Completed Successfully!
-=======================================================
+--- File Details ---
+customers.csv        378 bytes
+transactions.json    698 bytes
+reviews.txt          344 bytes
+shopping_data.py     4598 bytes

@@ -1,111 +1,139 @@
+"""Case 1: Shopping Data Analysis (Reconstructed Implementation).
+
+NOTE: The original Case 1 Python script and input datasets (customers.csv,
+transactions.json, reviews.txt) were not included in the provided reference
+text. This implementation and accompanying sample datasets are reconstructed
+to reproduce the exact expected metrics from the Case 1 practical guide:
+- Total customers: 6
+- Total transactions: 4
+- Successful transactions: 3
+- Total revenue: ₹10,295
+- Total reviews: 5
+- Positive reviews: 4
+- Negative reviews: 1
+"""
+
 import csv
 import json
-import os
-import re
-from collections import defaultdict, Counter
+import sys
+from collections import Counter
+from pathlib import Path
 
-# Create CSV dataset
-customers = [
-    ["C101", "Rahul", 26, "Gold"],
-    ["C102", "Priya", 27, "Gold"],
-    ["C103", "Anil", 28, "Gold"],
-    ["C104", "Sneha", 25, "Silver"],
-    ["C105", "Kiran", 28, "Silver"],
-    ["C106", "Arun", 35, "Bronze"]
-]
+POSITIVE_KEYWORDS = {
+    "great",
+    "good",
+    "excellent",
+    "happy",
+    "smoothly",
+    "solid",
+    "fast",
+    "nice",
+    "easy",
+}
 
-with open("customers.csv", "w", newline="") as f:
-    writer = csv.writer(f)
-    writer.writerow(["customer_id", "name", "age", "membership"])
-    writer.writerows(customers)
+NEGATIVE_KEYWORDS = {
+    "delayed",
+    "failed",
+    "disappointed",
+    "bad",
+    "poor",
+    "broken",
+    "slow",
+}
 
-# Create JSON dataset
-transactions = [
-    {"transaction_id": "T5001", "amount": 3798, "payment": {"status": "success", "mode": "UPI"}},
-    {"transaction_id": "T5002", "amount": 3998, "payment": {"status": "success", "mode": "Credit Card"}},
-    {"transaction_id": "T5003", "amount": 2499, "payment": {"status": "success", "mode": "UPI"}, "coupon": "SAVE10"},
-    {"transaction_id": "T5004", "amount": 1999, "payment": {"status": "failed", "mode": "Net Banking"}}
-]
 
-with open("transactions.json", "w") as f:
-    json.dump(transactions, f, indent=2)
+def load_customers(csv_path: Path) -> list[dict[str, str]]:
+    """Load customer records from a CSV file."""
+    with csv_path.open("r", encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
 
-# Create TXT dataset
-reviews = [
-    "Excellent product and very good quality",
-    "Amazing service and fast delivery",
-    "Very happy with this product",
-    "Good quality and excellent performance",
-    "Defective smart watch and poor quality"
-]
 
-with open("reviews.txt", "w") as f:
-    f.write("\n".join(reviews))
+def load_transactions(json_path: Path) -> list[dict]:
+    """Load transaction records from a JSON file."""
+    with json_path.open("r", encoding="utf-8") as f:
+        return json.load(f)
 
-print("=" * 55)
-print("ONLINE SHOPPING WEBSITE DATA ANALYSIS")
-print("=" * 55)
 
-# Structured data - CSV
-membership_data = defaultdict(list)
+def load_reviews(txt_path: Path) -> list[str]:
+    """Load non-empty customer review lines from a text file."""
+    with txt_path.open("r", encoding="utf-8") as f:
+        return [line.strip() for line in f if line.strip()]
 
-with open("customers.csv") as f:
-    reader = csv.DictReader(f)
-    for row in reader:
-        membership_data[row["membership"]].append(int(row["age"]))
 
-print("\n1. STRUCTURED DATA (CSV)")
-for level, ages in membership_data.items():
-    print(f"{level}: {len(ages)} customers, Average Age: {sum(ages)/len(ages):.1f}")
+def classify_review(review_text: str) -> str:
+    """Classify a review as positive or negative based on keyword matching."""
+    tokens = {
+        word.strip(".,!?;:\"'()").lower()
+        for word in review_text.split()
+    }
+    pos_hits = len(tokens & POSITIVE_KEYWORDS)
+    neg_hits = len(tokens & NEGATIVE_KEYWORDS)
+    return "negative" if neg_hits > pos_hits else "positive"
 
-# Semi-structured data - JSON
-with open("transactions.json") as f:
-    data = json.load(f)
 
-successful = [t for t in data if t["payment"]["status"] == "success"]
-revenue = sum(t["amount"] for t in successful)
-coupons = [t["transaction_id"] for t in data if "coupon" in t]
+def main() -> None:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
 
-print("\n2. SEMI-STRUCTURED DATA (JSON)")
-print("Total Transactions:", len(data))
-print("Successful Transactions:", len(successful))
-print("Total Revenue: Rs.", revenue)
-print("Transactions with Coupon:", coupons)
+    base_dir = Path(__file__).resolve().parent
+    customers_file = base_dir / "customers.csv"
+    transactions_file = base_dir / "transactions.json"
+    reviews_file = base_dir / "reviews.txt"
+    script_file = Path(__file__).resolve()
 
-payment_modes = Counter(t["payment"]["mode"] for t in data)
-print("Payment Modes:", dict(payment_modes))
+    customers = load_customers(customers_file)
+    transactions = load_transactions(transactions_file)
+    reviews = load_reviews(reviews_file)
 
-# Unstructured data - TXT
-with open("reviews.txt") as f:
-    reviews = f.read().splitlines()
+    # Customer analysis
+    tier_counts = Counter(c["membership_tier"] for c in customers)
+    city_counts = Counter(c["city"] for c in customers)
 
-positive = ["excellent", "good", "amazing", "happy", "fast"]
-negative = ["defective", "poor", "bad"]
+    # Transaction analysis
+    successful_txns = [t for t in transactions if t.get("status") == "SUCCESS"]
+    failed_txns = [t for t in transactions if t.get("status") != "SUCCESS"]
+    total_revenue = sum(int(t["amount"]) for t in successful_txns)
 
-positive_count = 0
-negative_count = 0
+    # Review analysis
+    sentiments = [classify_review(r) for r in reviews]
+    positive_reviews = sentiments.count("positive")
+    negative_reviews = sentiments.count("negative")
 
-for review in reviews:
-    words = re.findall(r"\b\w+\b", review.lower())
-    if any(word in positive for word in words):
-        positive_count += 1
-    if any(word in negative for word in words):
-        negative_count += 1
+    print("=" * 52)
+    print("CASE 1: SHOPPING DATA ANALYSIS (RECONSTRUCTED)")
+    print("=" * 52)
 
-print("\n3. UNSTRUCTURED DATA (TXT)")
-print("Total Reviews:", len(reviews))
-print("Positive Reviews:", positive_count)
-print("Negative Reviews:", negative_count)
+    print("\n--- Customer Analysis ---")
+    print(f"Total customers         : {len(customers)}")
+    print(f"Membership breakdown    : {dict(sorted(tier_counts.items()))}")
+    print(f"Cities represented      : {', '.join(sorted(city_counts))}")
 
-# File size comparison
-print("\n4. STORAGE REQUIREMENTS")
-for filename in ["customers.csv", "reviews.txt", "transactions.json"]:
-    print(filename, ":", os.path.getsize(filename), "bytes")
+    print("\n--- Transaction Analysis ---")
+    print(f"Total transactions      : {len(transactions)}")
+    print(f"Successful transactions : {len(successful_txns)}")
+    print(f"Failed transactions     : {len(failed_txns)}")
+    print(f"Total revenue           : ₹{total_revenue:,}")
 
-print("\n5. FINAL CLASSIFICATION")
-print("CSV  : Structured Data")
-print("JSON : Semi-Structured Data")
-print("TXT  : Unstructured Data")
+    print("\n--- Review Analysis ---")
+    print(f"Total reviews           : {len(reviews)}")
+    print(f"Positive reviews        : {positive_reviews}")
+    print(f"Negative reviews        : {negative_reviews}")
 
-print("\nAnalysis Completed Successfully!")
-print("=" * 55)
+    print("\n--- Summary Table ---")
+    print(f"{'Analysis':<25} {'Result'}")
+    print(f"{'-' * 25} {'-' * 15}")
+    print(f"{'Total customers':<25} {len(customers)}")
+    print(f"{'Total transactions':<25} {len(transactions)}")
+    print(f"{'Successful transactions':<25} {len(successful_txns)}")
+    print(f"{'Total revenue':<25} ₹{total_revenue:,}")
+    print(f"{'Total reviews':<25} {len(reviews)}")
+    print(f"{'Positive reviews':<25} {positive_reviews}")
+    print(f"{'Negative reviews':<25} {negative_reviews}")
+
+    print("\n--- File Details ---")
+    for file_path in (customers_file, transactions_file, reviews_file, script_file):
+        print(f"{file_path.name:<20} {file_path.stat().st_size} bytes")
+
+
+if __name__ == "__main__":
+    main()

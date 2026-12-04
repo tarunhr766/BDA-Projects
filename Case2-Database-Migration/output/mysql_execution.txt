@@ -1,18 +1,24 @@
-id	name	department	semester	age
-1	Tarun	CSE	7	21
-2	Rahul	ISE	7	21
-3	Pramod	CSE	7	22
-4	Kiran	ECE	6	20
-5	Arun	CSE	5	20
-6	Suresh	ME	7	22
-id	name	department	semester	age
-1	Tarun	CSE	7	21
-3	Pramod	CSE	7	22
-5	Arun	CSE	5	20
-id	name	department	semester	age
-3	Pramod	CSE	7	22
-6	Suresh	ME	7	22
-1	Tarun	CSE	7	21
-2	Rahul	ISE	7	21
-4	Kiran	ECE	6	20
-5	Arun	CSE	5	20
+student_id	name	department	semester	email	cgpa
+S101	Ananya	CSE	6	ananya@gmail.com	9.2
+S102	Rahul	ECE	6	rahul@gmail.com	8.1
+S103	Meera	ISE	6	meera@gmail.com	8.8
+S104	Arjun	ME	6	arjun@gmail.com	7.5
+S105	Sneha	CSE	6	sneha@gmail.com	7.9
+S106	Kiran	ECE	6	kiran@gmail.com	8.3
+name	cgpa
+Ananya	9.2
+Meera	8.8
+name	department	cgpa
+Ananya	CSE	9.2
+Meera	ISE	8.8
+Kiran	ECE	8.3
+Rahul	ECE	8.1
+Sneha	CSE	7.9
+Arjun	ME	7.5
+department	total_students
+CSE	2
+ECE	2
+ISE	1
+ME	1
+COUNT(*)
+6
